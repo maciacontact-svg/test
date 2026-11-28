@@ -7,7 +7,7 @@ async function calendlyDestino() {
   try {
     const r = await Promise.race([
       fetch(REPARTO_API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify({ action: 'calendlyDestino', e: 'evergreen', r: /^c-/i.test(CALLER) ? CALLER : '', utm_source: new URLSearchParams(ORIGEN).get('utm_source') || '' }) }).then(x => x.json()),
+        body: JSON.stringify({ action: 'calendlyDestino', e: FUNNEL, r: /^c-/i.test(CALLER) ? CALLER : '', utm_source: new URLSearchParams(ORIGEN).get('utm_source') || '' }) }).then(x => x.json()),
       new Promise(ok => setTimeout(() => ok(null), 6000)),
     ]);
     return r && r.ok && r.data && r.data.calendly ? r.data : null;
@@ -43,6 +43,9 @@ const ORIGEN = (() => {
   } catch (e) { return q; }
 })();
 
+// Embudo del link (?f=lanzamiento en el QR de la masterclass; si no, Evergreen). Reparte con los % de ese embudo.
+const FUNNEL = new URLSearchParams(ORIGEN).get('f') === 'lanzamiento' ? 'lanzamiento' : 'evergreen';
+
 const nombre = String(lead.nombre || '').trim().split(' ')[0];
 if (nombre && $('hola')) $('hola').textContent = `Enhorabuena, ${nombre}`;
 
@@ -77,7 +80,7 @@ async function abrirCalendario(scroll = true) {
   if (o.get('utm_source')) p.set('utm_source', o.get('utm_source'));
   if (o.get('utm_content')) p.set('utm_campaign', o.get('utm_content'));
   const d = await calendlyDestino();
-  p.set('utm_term', (d && d.funnel) || 'evergreen');
+  p.set('utm_term', (d && d.funnel) || FUNNEL);
   $('calBody').innerHTML = `<iframe src="${(d && d.calendly) || CALENDLY_URL}?${p}" title="Agendar llamada" loading="lazy"></iframe>`;
 }
 if ($('open')) $('open').addEventListener('click', () => abrirCalendario());
