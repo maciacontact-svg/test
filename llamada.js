@@ -1,7 +1,7 @@
 // ===== Configuración (editar aquí) =====
 // Tu evento de Calendly (sin ?month=… ni &date=…)
 // Si la app no responde se usa este. Normalmente el Calendly lo elige la app (reparto con los % de Evergreen).
-const CALENDLY_URL = 'https://calendly.com/maciacontact/proceso-de-admision-system-academy';
+const CALENDLY_URL = 'https://calendly.com/maciacontact/proceso-de-admision-system-academy-1'; // 28-nov: el antiguo (grupal) está desactivado y dejaba entrar a 2 personas a la vez
 const REPARTO_API = 'https://script.google.com/macros/s/AKfycbx1pkpZQ4Fl1QqNsA_wki1ygWaerdmcdOm8PA6-y4mDubOWoG_fWxS1Kmi2PdST0y5H/exec';
 async function calendlyDestino() {
   try {
