@@ -8,7 +8,7 @@ async function calendlyDestino() {
     const r = await Promise.race([
       fetch(REPARTO_API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
         body: JSON.stringify({ action: 'calendlyDestino', e: FUNNEL, r: /^c-/i.test(CALLER) ? CALLER : '', utm_source: new URLSearchParams(ORIGEN).get('utm_source') || '' }) }).then(x => x.json()),
-      new Promise(ok => setTimeout(() => ok(null), 6000)),
+      new Promise(ok => setTimeout(() => ok(null), 9000)), // con el esqueleto visible se puede esperar algo más a la app
     ]);
     return r && r.ok && r.data && r.data.calendly ? r.data : null;
   } catch (e) { return null; }
@@ -79,11 +79,23 @@ async function abrirCalendario(scroll = true) {
   const o = new URLSearchParams(ORIGEN);
   if (o.get('utm_source')) p.set('utm_source', o.get('utm_source'));
   if (o.get('utm_content')) p.set('utm_campaign', o.get('utm_content'));
-  const d = await calendlyDestino();
+  // Se ve algo al instante (29-nov, Aleix: «abajo se queda en blanco»): esqueleto del calendario
+  // mientras la app elige closer y Calendly carga; se quita cuando el calendario ya está pintado.
+  $('calBody').innerHTML = CARGANDO;
+  const d = await (DESTINO || calendlyDestino());
   p.set('utm_term', (d && d.funnel) || FUNNEL);
-  $('calBody').innerHTML = `<iframe src="${(d && d.calendly) || CALENDLY_URL}?${p}" title="Agendar llamada" loading="lazy"></iframe>`;
+  const ifr = document.createElement('iframe');
+  ifr.title = 'Agendar llamada';
+  ifr.className = 'cal-frame';
+  ifr.addEventListener('load', () => setTimeout(() => $('calBody').classList.add('listo'), 400));
+  ifr.src = `${(d && d.calendly) || CALENDLY_URL}?${p}`;
+  $('calBody').appendChild(ifr);
 }
 if ($('open')) $('open').addEventListener('click', () => abrirCalendario());
+const CARGANDO = '<div class="cal-load" aria-live="polite"><div class="cal-load-head"><span class="cal-spin" aria-hidden="true"></span>Buscando los huecos libres…</div>' +
+  '<div class="cal-load-month"></div><div class="cal-load-grid">' + '<i></i>'.repeat(35) + '</div></div>';
+// En las páginas con el calendario ya abierto, el closer se pide en cuanto carga el script (no al pintar).
+const DESTINO = document.body.dataset.calAbierto !== undefined ? calendlyDestino() : null;
 if (document.body.dataset.calAbierto !== undefined) abrirCalendario(false);
 
 // Calendly avisa a la página cuando se reserva → el lead pasa a "Agendado" en el CRM (sin caller)
