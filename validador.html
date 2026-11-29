@@ -2,90 +2,245 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Validador de nichos · System Academy</title>
 <meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0a0a0a">
 <link rel="icon" href="img/logo/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="acceso.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,600;0,700;0,800;1,700;1,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-  h1 { margin-top: 18px; font-size: clamp(30px, 5.4vw, 50px); line-height: 1.08; font-weight: 600; letter-spacing: -.02em; }
-  .card { width: 100%; max-width: 520px; margin-top: 30px; padding: 26px 24px; background: #fff; border-radius: 22px;
-          box-shadow: 0 0 0 1px var(--hair), 0 18px 40px -24px rgba(0,0,0,.25); text-align: left; }
-  .card label { display: block; font-size: 12px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
-  .row { display: flex; gap: 10px; }
-  .row input { flex: 1; min-width: 0; height: 52px; padding: 0 16px; border-radius: 14px; border: 1px solid var(--hair); background: var(--bg);
-               font: 500 16px var(--sans); color: var(--ink); outline: none; }
-  .row input:focus { border-color: #111; background: #fff; }
-  .btn { height: 52px; padding: 0 22px; border: 0; border-radius: 14px; background: #111; color: #fff; font: 600 15px var(--sans); cursor: pointer;
-         display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
-  .btn:disabled { opacity: .6; cursor: default; }
-  .err { margin-top: 12px; font-size: 14px; color: #c0392b; min-height: 1.2em; }
-  .hint { margin-top: 6px; font-size: 13px; color: var(--muted); }
-  .steps { list-style: none; counter-reset: p; display: grid; gap: 16px; }
-  .steps li { counter-increment: p; display: grid; grid-template-columns: 34px 1fr; gap: 14px; align-items: start; }
-  .steps li::before { content: counter(p); width: 34px; height: 34px; border-radius: 50%; background: #111; color: #fff;
-                      display: grid; place-items: center; font-weight: 600; font-size: 15px; }
-  .steps li > div > b { display: block; font-weight: 600; font-size: 16px; }
-  .steps p { margin-top: 3px; font-size: 14.5px; color: var(--ink-2); line-height: 1.5; }
-  .descarga { width: 100%; margin-top: 22px; height: 58px; font-size: 16px; }
-  .alt { margin-top: 18px; padding-top: 16px; border-top: 1px solid #eee; font-size: 14px; color: var(--ink-2); line-height: 1.5; }
-  .alt button { margin-top: 10px; background: none; border: 1px solid var(--hair); border-radius: 12px; padding: 10px 14px; font: 500 14px var(--sans); cursor: pointer; color: var(--ink); }
-  .prompt { margin-top: 10px; padding: 12px 14px; border-radius: 12px; background: var(--bg); font-size: 14px; color: var(--ink); }
+  :root {
+    --ink: #0a0a0a; --paper: #f4f4f5; --card: #fff; --line: #e4e4e7; --muted: #71717a; --text-2: #3f3f46; --soft: #f4f4f5;
+    --ok: #12805c; --ok-bg: #e3f4ec; --red: #b91c1c;
+    --title: "Inter Tight", "Inter", system-ui, sans-serif; --sans: "Inter", system-ui, -apple-system, sans-serif;
+    --ease: cubic-bezier(.22,.8,.24,1);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { min-height: 100vh; font-family: var(--sans); color: var(--ink); background: var(--paper); -webkit-font-smoothing: antialiased; }
+  em { font-style: italic; }
+  button { font: inherit; }
+
+  /* ── Banda negra ─────────────────────────── */
+  .hero { position: relative; overflow: hidden; color: #fff; padding: 22px 16px 150px;
+          background: radial-gradient(80% 70% at 50% -10%, #2a2a2d 0%, #111112 45%, #050505 100%); }
+  .hero::before { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .5;
+          background-image: linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px);
+          background-size: 44px 44px; mask-image: radial-gradient(70% 80% at 50% 20%, #000 0%, transparent 75%); -webkit-mask-image: radial-gradient(70% 80% at 50% 20%, #000 0%, transparent 75%); }
+  .hero::after { content: ""; position: absolute; left: 50%; top: 58%; width: 680px; height: 680px; transform: translate(-50%, -50%);
+          background: radial-gradient(closest-side, rgba(18,128,92,.22), transparent 70%); pointer-events: none; animation: glow 7s ease-in-out infinite alternate; }
+  @keyframes glow { to { opacity: .55; transform: translate(-50%, -46%) scale(1.08); } }
+  .hero > * { position: relative; z-index: 1; }
+
+  .brand { display: flex; align-items: center; justify-content: center; gap: 10px; font: 600 15px var(--title); letter-spacing: -.01em; }
+  .brand svg { display: block; }
+
+  .hero-in { max-width: 760px; margin: 0 auto; text-align: center; }
+  .chip { margin-top: 40px; display: inline-flex; align-items: center; gap: 8px; padding: 8px 15px 8px 10px; border-radius: 999px;
+          background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.14); backdrop-filter: blur(8px);
+          font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #d9d9dc; }
+  .chip .dot { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; background: #fff; color: #0a0a0a; font-size: 12px; }
+  h1 { word-spacing: .08em; margin-top: 22px; font: 800 clamp(44px, 9.5vw, 88px)/0.98 var(--title); letter-spacing: -.045em;
+       background: linear-gradient(180deg, #ffffff 30%, #9d9d9d 100%); -webkit-background-clip: text; background-clip: text; color: transparent; padding-bottom: .06em; }
+  h1 em { font-weight: 800; padding-right: .06em; }
+  .sub { margin: 20px auto 0; max-width: 34em; font-size: clamp(15.5px, 2vw, 18px); line-height: 1.55; color: #b9b9bf; }
+  .sub b { color: #fff; font-weight: 600; }
+
+  /* ── Contenido ───────────────────────────── */
+  main { max-width: 980px; margin: -112px auto 0; padding: 0 16px 48px; position: relative; z-index: 2; }
+
+  .lock { max-width: 520px; margin: 0 auto; background: var(--card); border-radius: 26px; padding: 30px 26px 26px; text-align: center;
+          box-shadow: 0 0 0 1px rgba(0,0,0,.06), 0 30px 70px -30px rgba(0,0,0,.45), 0 8px 24px -12px rgba(0,0,0,.18); }
+  .lock-ico { width: 54px; height: 54px; margin: 0 auto; border-radius: 16px; display: grid; place-items: center; background: var(--ink); color: #fff;
+              box-shadow: 0 10px 24px -10px rgba(0,0,0,.6); }
+  .lock h2 { margin-top: 16px; font: 700 23px/1.2 var(--title); letter-spacing: -.02em; }
+  .lock p.t { margin-top: 6px; font-size: 14.5px; color: var(--muted); line-height: 1.5; }
+  .field { margin-top: 20px; display: flex; gap: 8px; padding: 6px; border-radius: 18px; background: var(--soft); border: 1px solid var(--line); transition: border-color .2s, box-shadow .2s, background .2s; }
+  .field:focus-within { background: #fff; border-color: #0a0a0a; box-shadow: 0 0 0 4px rgba(10,10,10,.06); }
+  .field.bad { border-color: var(--red); animation: shake .4s; }
+  @keyframes shake { 20%,60% { transform: translateX(-6px); } 40%,80% { transform: translateX(6px); } }
+  .field input { flex: 1; min-width: 0; border: 0; background: transparent; outline: none; padding: 0 12px; font: 500 16px var(--sans); color: var(--ink); letter-spacing: .02em; }
+  .field input::placeholder { color: #a1a1aa; }
+  .btn { height: 50px; padding: 0 20px; border: 0; border-radius: 13px; background: var(--ink); color: #fff; font: 600 15px var(--title); cursor: pointer;
+         display: inline-flex; align-items: center; justify-content: center; gap: 8px; transition: transform .15s, opacity .2s; white-space: nowrap; }
+  .btn:active { transform: scale(.97); }
+  .btn:disabled { opacity: .55; cursor: default; }
+  .err { min-height: 20px; margin-top: 10px; font-size: 13.5px; color: var(--red); }
+  .safe { margin-top: 4px; display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; color: #a1a1aa; }
+
+  /* Desbloqueado */
+  .open-head { display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px 7px 8px; border-radius: 999px; background: var(--ok-bg); color: var(--ok);
+               font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
+  .open-head i { width: 22px; height: 22px; border-radius: 50%; background: var(--ok); color: #fff; display: grid; place-items: center; font-style: normal; }
+  .steps { list-style: none; margin-top: 20px; text-align: left; display: grid; gap: 4px; }
+  .steps li { display: grid; grid-template-columns: 38px 1fr; gap: 14px; padding: 14px 4px; border-top: 1px solid #f0f0f1; }
+  .steps li:first-child { border-top: 0; }
+  .n { width: 38px; height: 38px; border-radius: 12px; background: var(--ink); color: #fff; display: grid; place-items: center; font: 700 16px var(--title); }
+  .steps h3 { font: 700 16.5px/1.3 var(--title); letter-spacing: -.01em; }
+  .steps p { margin-top: 3px; font-size: 14.5px; line-height: 1.5; color: var(--text-2); }
+  .path { display: inline; font-weight: 600; color: var(--ink); }
+  .say { margin-top: 10px; padding: 12px 14px; border-radius: 14px; background: var(--soft); border: 1px dashed #d4d4d8; font-size: 14px; line-height: 1.45; color: var(--ink); }
+  .dl { width: 100%; height: 60px; margin-top: 14px; font-size: 16.5px; border-radius: 16px;
+        background: linear-gradient(180deg, #232325, #0a0a0a); box-shadow: 0 14px 30px -14px rgba(0,0,0,.7), inset 0 1px 0 rgba(255,255,255,.12); }
+  .dl small { font: 500 12.5px var(--sans); color: #a1a1aa; }
+  .gpt { margin-top: 16px; padding: 14px 16px; border-radius: 16px; background: var(--soft); display: flex; align-items: center; gap: 12px; text-align: left; }
+  .gpt p { flex: 1; font-size: 13.5px; line-height: 1.45; color: var(--text-2); }
+  .gpt button { flex: none; padding: 10px 14px; border-radius: 12px; border: 1px solid var(--line); background: #fff; font: 600 13.5px var(--title); cursor: pointer; color: var(--ink); }
+
+  /* ── Qué te llevas ───────────────────────── */
+  .sec { margin-top: 56px; text-align: center; }
+  .eyebrow { font-size: 12px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+  .sec h2 { word-spacing: .06em; margin-top: 10px; font: 800 clamp(28px, 4.6vw, 40px)/1.08 var(--title); letter-spacing: -.035em; }
+  .sec h2 em { color: var(--muted); }
+  .grid { margin-top: 28px; display: grid; grid-template-columns: 1.15fr 1fr; gap: 16px; text-align: left; }
+
+  .report { background: #0d0d0e; color: #fff; border-radius: 24px; padding: 22px; border: 1px solid rgba(255,255,255,.08);
+            box-shadow: 0 30px 60px -36px rgba(0,0,0,.7); }
+  .rep-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .rep-top small { display: block; font-size: 11.5px; letter-spacing: .14em; text-transform: uppercase; color: #8a8a92; }
+  .rep-top b { display: block; margin-top: 4px; font: 700 17px var(--title); letter-spacing: -.01em; }
+  .ring { --v: 84; width: 78px; height: 78px; flex: none; border-radius: 50%; display: grid; place-items: center;
+          background: conic-gradient(#4fd1a0 calc(var(--v) * 1%), rgba(255,255,255,.1) 0); }
+  .ring span { width: 62px; height: 62px; border-radius: 50%; background: #0d0d0e; display: grid; place-items: center; font: 800 22px var(--title); }
+  .ring span small { display: block; font: 500 10px var(--sans); color: #8a8a92; margin-top: -4px; text-align: center; }
+  .bars { margin-top: 18px; display: grid; gap: 11px; }
+  .bar { display: grid; grid-template-columns: 1fr 34px; gap: 4px 10px; align-items: center; font-size: 13px; color: #d4d4d8; }
+  .bar .t { grid-column: 1 / -1; display: flex; justify-content: space-between; }
+  .bar .t span:last-child { color: #8a8a92; font-variant-numeric: tabular-nums; }
+  .track { grid-column: 1 / -1; height: 6px; border-radius: 99px; background: rgba(255,255,255,.08); overflow: hidden; }
+  .track i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #e4e4e7, #ffffff); }
+  .verdict { margin-top: 18px; display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 14px; background: rgba(79,209,160,.1); border: 1px solid rgba(79,209,160,.25); font-size: 13.5px; color: #c8f1df; }
+  .verdict b { color: #4fd1a0; }
+  .ej { margin-top: 10px; font-size: 11.5px; color: #6b6b73; }
+
+  .feats { display: grid; gap: 12px; }
+  .feat { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 18px; display: grid; grid-template-columns: 44px 1fr; gap: 14px; }
+  .feat .ic { width: 44px; height: 44px; border-radius: 13px; background: var(--soft); display: grid; place-items: center; font-size: 21px; }
+  .feat h3 { font: 700 16px/1.3 var(--title); letter-spacing: -.01em; }
+  .feat p { margin-top: 4px; font-size: 14px; line-height: 1.5; color: var(--text-2); }
+
+  .verds { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+  .v { padding: 7px 13px; border-radius: 999px; font-size: 13px; font-weight: 600; background: #fff; border: 1px solid var(--line); }
+  .v.g { color: var(--ok); } .v.a { color: #a16207; } .v.r { color: var(--red); }
+
+  footer { margin-top: 56px; text-align: center; font-size: 11.5px; letter-spacing: .14em; text-transform: uppercase; color: #a1a1aa; }
+  footer a { color: inherit; text-decoration: none; }
+
+  .rise { animation: rise .8s var(--ease) both; }
+  .d1 { animation-delay: .06s; } .d2 { animation-delay: .12s; } .d3 { animation-delay: .18s; } .d4 { animation-delay: .26s; }
+  @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+
+  @media (max-width: 760px) {
+    .xl { display: none; }
+    .chip { letter-spacing: .1em; }
+    .grid { grid-template-columns: 1fr; }
+    .hero { padding-bottom: 130px; }
+    main { margin-top: -96px; }
+    .lock { padding: 26px 18px 20px; border-radius: 24px; }
+    .gpt { flex-direction: column; align-items: stretch; }
+  }
+  @media (max-width: 380px) { .field { flex-direction: column; } .btn { width: 100%; } }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; } }
 </style>
 </head>
 <body>
-<div class="bg" aria-hidden="true"></div>
 
-<main class="wrap">
-  <a href="https://systemacademy.es" class="logo" aria-label="System Academy">
-    <svg viewBox="0 0 100 100" width="40" height="40" aria-hidden="true">
+<header class="hero">
+  <div class="brand rise">
+    <svg viewBox="0 0 100 100" width="34" height="34" aria-hidden="true">
       <defs><mask id="saCut"><rect width="100" height="100" fill="#fff"/><path d="M27 41 C 40 37, 45 50, 52 51 S 65 61, 79 57" fill="none" stroke="#000" stroke-width="5.5" stroke-linecap="round"/></mask></defs>
-      <rect width="100" height="100" rx="26" fill="#111"/>
+      <rect x="1" y="1" width="98" height="98" rx="26" fill="#161617" stroke="rgba(255,255,255,.18)" stroke-width="2"/>
       <path d="M37 27 L77 50 L37 73 Z" fill="#fff" stroke="#fff" stroke-width="9" stroke-linejoin="round" mask="url(#saCut)"/>
     </svg>
-  </a>
+    System Academy
+  </div>
 
-  <span class="badge">
-    <span class="tick"><svg viewBox="0 0 24 24" width="11" height="11"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-    Regalo de la masterclass
-  </span>
+  <div class="hero-in">
+    <span class="chip rise d1"><span class="dot">🎁</span>Regalo <span class="xl">exclusivo&nbsp;</span>de la masterclass</span>
+    <h1 class="rise d2">Validador<br>de <em>nichos.</em></h1>
+    <p class="sub rise d3">Antes de crear tu canal, descubre si tu nicho <b>merece la pena</b>. Te da una nota de 0 a 100, un veredicto claro y tus primeros 10 vídeos.</p>
+  </div>
+</header>
 
-  <h1>Validador de <em>nichos.</em></h1>
-  <p class="lead">Antes de crear tu canal, comprueba si tu nicho <b>merece la pena</b>: demanda, hueco, cuánto paga cada visita y si se puede hacer sin cara con IA.</p>
-
+<main>
   <!-- 1 · Contraseña -->
-  <form class="card" id="cerrado" autocomplete="off">
-    <label for="clave">Contraseña de acceso</label>
-    <div class="row">
-      <input id="clave" name="clave" type="text" placeholder="Escríbela aquí" autocapitalize="off" spellcheck="false" required>
-      <button class="btn" id="entrar" type="submit">Entrar</button>
+  <form class="lock rise d4" id="cerrado" autocomplete="off" novalidate>
+    <div class="lock-ico" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="24" height="24"><rect x="4.5" y="10.5" width="15" height="10" rx="3" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><circle cx="12" cy="15.5" r="1.4" fill="currentColor"/></svg>
+    </div>
+    <h2>Acceso solo para asistentes</h2>
+    <p class="t">Escribe la contraseña que hemos dado en directo.</p>
+    <div class="field" id="field">
+      <input id="clave" name="clave" type="text" placeholder="Contraseña" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Contraseña">
+      <button class="btn" id="entrar" type="submit">Desbloquear
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 12h13m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
     </div>
     <p class="err" id="err" role="alert"></p>
-    <p class="hint">La hemos dado en directo al final de la masterclass.</p>
+    <span class="safe">
+      <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+      Gratis · Sin registro · Funciona con IA
+    </span>
   </form>
 
-  <!-- 2 · Acceso (solo con la contraseña) -->
-  <section class="card" id="abierto" hidden>
+  <!-- 2 · Desbloqueado -->
+  <section class="lock" id="abierto" hidden>
+    <span class="open-head"><i>✓</i>Acceso desbloqueado</span>
+    <h2>Tu validador está listo</h2>
+    <p class="t">Tres pasos y lo tienes funcionando.</p>
     <ol class="steps">
-      <li><div><b>Descarga el validador</b><p>Pulsa el botón de abajo. Es un archivo .zip: no hace falta abrirlo.</p></div></li>
-      <li><div><b>Súbelo a Claude</b><p>En claude.ai o en la app: <b>Ajustes → Capacidades → Skills → Subir skill</b> y elige el .zip.</p></div></li>
-      <li><div><b>Pídele que valide tu nicho</b><p>Abre un chat nuevo y escribe, por ejemplo:</p>
-        <div class="prompt">«Valida este nicho para un canal de YouTube sin cara: …»</div></div></li>
+      <li><span class="n">1</span><div><h3>Descárgalo</h3><p>Es un archivo .zip. No hace falta abrirlo ni descomprimirlo.</p></div></li>
+      <li><span class="n">2</span><div><h3>Súbelo a Claude</h3><p>En claude.ai o en la app: <span class="path">Ajustes → Capacidades → Skills → Subir skill</span>, y elige el .zip.</p></div></li>
+      <li><span class="n">3</span><div><h3>Pídele que valide tu nicho</h3><p>Abre un chat nuevo y escríbele, por ejemplo:</p>
+        <div class="say">«Valida este nicho para un canal de YouTube sin cara: historia de la Segunda Guerra Mundial, en español, para España.»</div></div></li>
     </ol>
-    <button class="btn descarga" id="descargar" type="button">
-      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 20h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      Descargar validador (.zip)
+    <button class="btn dl" id="descargar" type="button">
+      <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Descargar validador <small>.zip</small>
     </button>
-    <div class="alt">
-      ¿Usas ChatGPT u otra IA? Copia el texto y pégalo como instrucciones de un proyecto o de un GPT personalizado.
-      <br><button type="button" id="copiar">📋 Copiar instrucciones</button>
+    <div class="gpt">
+      <p>¿Usas ChatGPT u otra IA? Copia las instrucciones y pégalas en un proyecto o en un GPT personalizado.</p>
+      <button type="button" id="copiar">📋 Copiar instrucciones</button>
     </div>
   </section>
 
-  <p class="foot">System Academy · <a href="privacidad" style="color:inherit">Privacidad</a></p>
+  <!-- 3 · Qué te llevas -->
+  <section class="sec">
+    <p class="eyebrow">Qué hace por ti</p>
+    <h2>Deja de adivinar. <em>Valida antes de grabar.</em></h2>
+
+    <div class="grid">
+      <div class="report" aria-label="Ejemplo de análisis">
+        <div class="rep-top">
+          <div><small>Análisis del nicho</small><b>Historia militar · Español</b></div>
+          <div class="ring" style="--v:84"><span>84<small>/100</small></span></div>
+        </div>
+        <div class="bars">
+          <div class="bar"><div class="t"><span>Demanda</span><span>9/10</span></div><div class="track"><i style="width:90%"></i></div></div>
+          <div class="bar"><div class="t"><span>Hueco para canales nuevos</span><span>8/10</span></div><div class="track"><i style="width:80%"></i></div></div>
+          <div class="bar"><div class="t"><span>Valor de cada visita</span><span>8/10</span></div><div class="track"><i style="width:80%"></i></div></div>
+          <div class="bar"><div class="t"><span>Se puede hacer sin cara con IA</span><span>9/10</span></div><div class="track"><i style="width:90%"></i></div></div>
+          <div class="bar"><div class="t"><span>Durabilidad</span><span>9/10</span></div><div class="track"><i style="width:90%"></i></div></div>
+          <div class="bar"><div class="t"><span>Riesgo de políticas</span><span>7/10</span></div><div class="track"><i style="width:70%"></i></div></div>
+        </div>
+        <div class="verdict">✅ <span>Veredicto: <b>Adelante</b> · con el ángulo y 10 ideas de vídeo para empezar.</span></div>
+        <p class="ej">Ejemplo ilustrativo del formato del análisis.</p>
+      </div>
+
+      <div class="feats">
+        <div class="feat"><span class="ic">🎯</span><div><h3>Una nota de 0 a 100</h3><p>Puntúa demanda, hueco, valor de cada visita, si se puede hacer con IA, durabilidad y riesgo.</p></div></div>
+        <div class="feat"><span class="ic">🔍</span><div><h3>Busca las pruebas contigo</h3><p>Canales del nicho y vídeos que triplican sus visitas habituales: la señal de que hay hueco.</p></div></div>
+        <div class="feat"><span class="ic">🧭</span><div><h3>Un veredicto sin rodeos</h3><p>Te dice si seguir, qué ajustar o qué nicho cercano puntúa mejor.</p></div></div>
+        <div class="feat"><span class="ic">🎬</span><div><h3>Tus primeros 10 vídeos</h3><p>El ángulo de tu canal, 10 ideas con su título y 3 señales para revisar a los 30 días.</p></div></div>
+      </div>
+    </div>
+
+    <div class="verds"><span class="v g">● Adelante</span><span class="v a">● Con cambios</span><span class="v r">● Descartar</span></div>
+  </section>
+
+  <footer>System Academy · <a href="privacidad">Privacidad</a></footer>
 </main>
 
 <script>
@@ -96,11 +251,12 @@
   function abrir(d) {
     datos = d;
     $('cerrado').hidden = true;
-    $('abierto').hidden = false;
+    var a = $('abierto'); a.hidden = false; a.classList.add('rise');
   }
 
   function probar(clave, silencioso) {
-    $('entrar').disabled = true; $('err').textContent = '';
+    if (!clave) { if (!silencioso) { $('err').textContent = 'Escribe la contraseña.'; $('clave').focus(); } return; }
+    $('entrar').disabled = true; $('err').textContent = ''; $('field').classList.remove('bad');
     return fetch('/api/validador', {
       method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ clave: clave })
     }).then(function (r) { return r.json(); }).then(function (d) {
@@ -110,6 +266,7 @@
         abrir(d);
       } else if (!silencioso) {
         $('err').textContent = 'Esa contraseña no es correcta. Revísala y vuelve a probar.';
+        var f = $('field'); void f.offsetWidth; f.classList.add('bad');
       }
     }).catch(function () {
       $('entrar').disabled = false;
@@ -137,7 +294,6 @@
     else { var t = document.createElement('textarea'); t.value = datos.skill; document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove(); hecho(); }
   });
 
-  // Si ya entró en esta pestaña, no pedirla otra vez.
   try { var g = sessionStorage.getItem('sa-validador'); if (g) probar(g, true); } catch (e) {}
 })();
 </script>
