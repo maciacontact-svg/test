@@ -55,6 +55,7 @@ si no → `acceso.html` (Loom + portada, `acceso.js`) → `recursos.html` (bibli
 ## Origen y enlaces
 - `/agenda/youtube/<vídeo>` → `youtube.html` (agenda con texto para YouTube, misma lógica que agendar). `/agenda/<fuente>/<etiqueta>` → agendar y `/biblio/<fuente>/<etiqueta>` → empezar (formulario de la biblioteca) (`vercel.json`), con utm_source/utm_content. Se guarda en `localStorage['sa-origen']` (script.js, form.js, llamada.js) y llega a Leads.origen (también en reservas sin formulario).
 - CRM: `origenDe(l)` y `canalDe(l)` (▶️ YouTube / 📸 Instagram = ManyChat, bio, setter / Otros / Directo): etiqueta de canal en cada lead, filtro «Todos los canales», resumen por canal en Enlaces, pestaña «Enlaces» (solo maestro): generador, lista (localStorage) y tabla por fuente.
+- `validador.html` → /validador: regalo de la masterclass (validador de nichos). Pide contraseña; `api/validador.js` entrega el .zip y el SKILL.md (`api/_validador-recurso.js`) solo con la clave correcta (se compara por hash; se cambia con la env VALIDADOR_CLAVE en Vercel).
 - `privacidad.html`: titular MASTERFORGE DIGITAL LLC, contacto maciacontact@gmail.com (enlazada en los pies de página; URL para Meta).
 
 ## Otros
