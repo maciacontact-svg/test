@@ -46,8 +46,20 @@ h1 { max-width: 15em; }
 
 /* Calendario */
 .cal { margin-top: 26px; }
-.cal-body { min-height: 700px; background: #fff; }
+.cal-body { min-height: 700px; background: #fff; position: relative; }
 .cal-body iframe, .cal-body .calendly-inline-widget { width: 100%; height: 700px; border: 0; }
+/* Mientras carga: esqueleto encima del calendario (29-nov) */
+.cal-load { position: absolute; inset: 0; z-index: 1; background: #fff; padding: 34px 26px; display: flex; flex-direction: column; align-items: center; gap: 22px; transition: opacity .35s; }
+.cal-body.listo .cal-load { opacity: 0; pointer-events: none; }
+.cal-load-head { display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 500; color: var(--ink-2); }
+.cal-spin { width: 18px; height: 18px; border-radius: 50%; border: 2.5px solid var(--hair); border-top-color: var(--ink); animation: calgira .8s linear infinite; }
+.cal-load-month { width: 150px; height: 16px; border-radius: 8px; background: #f0f0f0; }
+.cal-load-grid { width: 100%; max-width: 360px; display: grid; grid-template-columns: repeat(7, 1fr); gap: 12px; }
+.cal-load-grid i { aspect-ratio: 1; border-radius: 50%; background: #f3f3f3; animation: calbrillo 1.4s ease-in-out infinite; }
+.cal-load-grid i:nth-child(7n+2), .cal-load-grid i:nth-child(7n+4) { animation-delay: .2s; }
+@keyframes calgira { to { transform: rotate(360deg); } }
+@keyframes calbrillo { 50% { background: #e6e6e6; } }
+@media (prefers-reduced-motion: reduce) { .cal-spin, .cal-load-grid i { animation: none; } }
 
 /* Agendado */
 .booked {
